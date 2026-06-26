@@ -67,6 +67,19 @@ async def analyze_ticket(payload: AnalyzeTicketRequest, request: Request) -> Any
     request_id = str(uuid.uuid4())[:8]
     start = time.monotonic()
 
+    # Semantic validity check (SPEC.md Section 4.1): schema is valid but
+    # input is semantically invalid -> 422 (encouraged by the spec).
+    # str_strip_whitespace=True on the Pydantic model means by the time
+    # we get here, payload.complaint has no leading/trailing whitespace.
+    if not (payload.complaint or "").strip():
+        return JSONResponse(
+            status_code=422,
+            content={
+                "error": "invalid_complaint",
+                "detail": "complaint must contain non-whitespace text",
+            },
+        )
+
     try:
         result = await run_pipeline(payload)
     except Exception:
