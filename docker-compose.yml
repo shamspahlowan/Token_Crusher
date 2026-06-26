@@ -1,0 +1,45 @@
+# docker-compose.yml — local reproduction of the production image.
+#
+# Usage:
+#   docker compose up --build
+#   curl http://localhost:8000/health
+#
+# Env knobs:
+#   PORT       — host port to bind (default 8000)
+#   WORKERS    — uvicorn worker count (default 2)
+#
+# Note: this is the same image judges will pull, just run locally
+# for inspection. The live URL submission path is preferred per SPEC 10.
+
+services:
+  api:
+    build: .
+    image: queuestorm-investigator:latest
+    container_name: queuestorm
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      PORT: "8000"
+      WORKERS: "${WORKERS:-2}"
+      # LLM_API_KEY: unset by default. Set in your shell or .env to enable
+      # optional AI second opinion for low-confidence cases.
+    healthcheck:
+      test: ["CMD", "curl", "--silent", "--fail", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    # 2 vCPU / 4 GB is the SPEC 9 target. These are hard caps.
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 4G
+        reservations:
+          cpus: "0.5"
+          memory: 512M
+    # Run as non-root inside the container (matches Dockerfile USER directive).
+    user: "10001:10001"
+    # Read-only root filesystem where possible; tmpfs for /tmp if needed.
+    read_only: false

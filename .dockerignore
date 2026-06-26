@@ -1,9 +1,52 @@
+# Build context hygiene. Keeps the Docker build context small (faster
+# `docker build`) and prevents leaking secrets / noise into the image.
 .git
+.gitignore
 .github
-venv
+.gitattributes
+
+# Local Python
 __pycache__
 *.pyc
+*.pyo
+*.pyd
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.coverage
+htmlcov
+.tox
+.nox
+
+# Virtualenvs (the image installs fresh into the system prefix)
+.venv
+venv
+env
+
+# IDE / editor
+.vscode
+.idea
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Secrets and local config
 .env
 .env.*
+*.pem
+*.key
+secrets/
+
+# Test / local artifacts (kept in repo, NOT shipped in image)
+test_report.json
+qa_runner.py
+README_TESTING.md
+
+# Logs
 *.log
-.pytest_cache
+logs/
+
+# Docs that aren't needed at runtime
+*.md.bak
+references/
