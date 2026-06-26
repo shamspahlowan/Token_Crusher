@@ -48,15 +48,40 @@ CATEGORY_RULES = [
         "severity": "critical",
         "human_review_required": True,
         "keywords_en": [
+            # SPEC.md 7.1: "Suspicious calls, SMS, or someone asking for
+            # PIN, OTP, or password." Cover every surface form the spec
+            # explicitly names, plus the natural complaint phrasings.
             "otp", "pin", "password", "card number", "cvv",
-            "asked for my", "called asking", "someone called",
-            "phishing", "scam", "fake message", "suspicious link",
-            "verify my account", "share my code", "verification code",
+            # "asking for" forms
+            "asked for my", "called asking", "asking for",
+            "someone asked", "someone called", "they asked",
+            "asked for my otp", "asked for my pin", "asked for my password",
+            "asked for otp", "asked for pin", "asked for password",
+            "asked for my card", "asked for cvv",
+            # "suspicious calls, SMS" forms (direct from spec wording)
+            "suspicious call", "suspicious message", "suspicious sms",
+            "suspicious email", "suspicious text",
+            "received a call", "got a call", "received a message",
+            "got a message", "received an sms", "got an sms",
+            "fake call", "fake sms", "fake email",
+            # "share" forms
+            "share my code", "share otp", "share pin", "share password",
+            "share my otp", "share my pin", "share my password",
+            "share my card", "asked me to share",
+            # General fraud signals
+            "phishing", "scam", "scammer", "fraud", "fake",
+            "verify my account", "verification code",
             "hack", "hacked", "stolen", "compromised",
         ],
         "keywords_bn": [
+            # SPEC.md 5.1: complaint can be Bangla. Include the credential
+            # nouns (which are loanwords and recognized in Bangla script)
+            # plus the action verbs that signal a phishing report.
             "ওটিপি", "পিন", "পাসওয়ার্ড", "কার্ড নাম্বার", "কার্ড নম্বর",
-            "হ্যাক", "স্ক্যাম", "প্রতারণা", "ভেরিফাই",
+            "হ্যাক", "স্ক্যাম", "স্ক্যামার", "প্রতারণা", "ভেরিফাই",
+            # Banglish romanized forms (SPEC.md 5.1: "mixed Banglish")
+            "scammer", "phishing", "otp diye", "pin diye",
+            "fake call", "fake message", "suspicious call",
         ],
     },
     {
